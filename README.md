@@ -72,7 +72,7 @@ pio test -e native                   # testes no PC
 `scripts/release.sh` gera um binário único, `dist/fotometro-m5-vX.Y.Z.bin`, para gravar a partir de 0x0:
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 ### Como usar
@@ -169,7 +169,7 @@ pio test -e native                   # pruebas en el PC
 `scripts/release.sh` genera un binario único, `dist/fotometro-m5-vX.Y.Z.bin`, para grabar desde 0x0:
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 ### Uso
@@ -266,7 +266,7 @@ pio test -e native                   # 在电脑上运行测试
 `scripts/release.sh` 生成单个合并固件 `dist/fotometro-m5-vX.Y.Z.bin`，从 0x0 开始烧录：
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 ### 使用方法
@@ -363,7 +363,7 @@ pio test -e native                   # тесты на компьютере
 `scripts/release.sh` создаёт единый образ `dist/fotometro-m5-vX.Y.Z.bin` для записи с адреса 0x0:
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 ### Использование
@@ -460,7 +460,7 @@ pio test -e native                   # कंप्यूटर पर टेस
 `scripts/release.sh` एक संयुक्त फ़ाइल `dist/fotometro-m5-vX.Y.Z.bin` बनाता है, जिसे 0x0 से फ़्लैश किया जाता है:
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 ### उपयोग
@@ -565,7 +565,7 @@ pio test -e native                   # tests on the computer
 </div>
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 <div dir="rtl">
@@ -666,7 +666,7 @@ pio test -e native                   # tests on the computer
 `scripts/release.sh` builds a single merged image, `dist/fotometro-m5-vX.Y.Z.bin`, to flash at 0x0:
 
 ```sh
-esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.1.0.bin
+esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
 ```
 
 ### How to use

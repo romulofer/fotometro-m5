@@ -37,7 +37,7 @@ WARN_RULE = colors.HexColor("#d9a520")
 GREEN = colors.HexColor("#00fc00")       # 0x07E0
 DARK_GREEN = colors.HexColor("#007c00")  # 0x03E0
 
-VERSION = "0.1.0"
+VERSION = "0.8.9"
 AUTHOR = "Rômulo Fernandes Evangelista"
 
 base = dict(fontName="Sans", textColor=INK, leading=14.5, fontSize=10.2)
@@ -531,7 +531,7 @@ def roteiro():
     st.append(Spacer(1, 6))
     st.append(P("Antes de começar", "h2"))
     st += bullets([
-        "O firmware atual já está gravado no Stick (versão v0.1.0 na tela SOBRE).",
+        "O firmware atual já está gravado no Stick (versão v0.8.9 na tela SOBRE).",
         "Tela em português: o aparelho sai de fábrica em inglês. Para trocar: <b>B longo</b> (MENU), "
         "<b>B</b> 8 vezes até <b>LANGUAGE</b> (9/14), <b>A</b>, <b>A</b>, <b>B longo</b>. O roteiro "
         "usa os textos em português.",
@@ -738,7 +738,7 @@ def roteiro():
        "anote a distância. Aperte algo a cada poucos segundos para o aparelho não dormir (10 s).")
     test(st, "T19", "Sobre", "mesa.", [
         (1, "No menu, <b>B</b> 1 vez (SOBRE, 11/14), <b>A</b>.",
-         "<b>Fotometro M5</b>, <b>v0.1.0</b>, <b>Romulo Fernandes Evangelista</b>, "
+         "<b>Fotometro M5</b>, <b>v0.8.9</b>, <b>Romulo Fernandes Evangelista</b>, "
          "<b>MIT / CC BY 4.0</b>, <b>github.com/romulofer</b> e <b>/fotometro-m5</b> em duas "
          "linhas, <b>A: volta</b> no canto. Tudo legível, nada cortado na borda."),
         (2, "<b>B</b> clique.", "Nada acontece."),

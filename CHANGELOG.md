@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
-## v0.1.0 — 2026-11-30
+## v0.8.9 — 2026-11-30
 
 First public release.
 

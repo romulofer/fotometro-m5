@@ -1,4 +1,4 @@
-# Publicação no M5Burner — v0.1.0
+# Publicação no M5Burner — v0.8.9
 
 Material pronto para o formulário **USER CUSTOM → Publish** do M5Burner
 (login com a conta da comunidade M5Stack). Confira o fluxo atual na hora:
@@ -8,8 +8,8 @@ a M5Stack está levando o M5Burner para a versão web.
 
 | Campo | Arquivo |
 |---|---|
-| FirmWare | `dist/fotometro-m5-v0.1.0.bin` (gerar com `scripts/release.sh`; 628224 bytes, gravado a partir de 0x0) |
-| SHA-256 | `beba0c2008ebce2766efd8b32565447bcbea770a04d5d76cf9c1b70c44f3549f` |
+| FirmWare | `dist/fotometro-m5-v0.8.9.bin` (gerar com `scripts/release.sh`; 629264 bytes, gravado a partir de 0x0) |
+| SHA-256 | `e588cbff455c0c92d67e5475c394a62ef7ae9cf9633a57c5f11768945260527b` |
 | Cover | `docs/images/capa.png` (512 × 512) |
 
 ## Campos
@@ -17,7 +17,7 @@ a M5Stack está levando o M5Burner para a versão web.
 | Campo | Valor |
 |---|---|
 | Name | `Fotometro M5` |
-| Version | `v0.1.0` |
+| Version | `v0.8.9` |
 | Device Type | `StickC Plus` |
 | Github | `https://github.com/romulofer/fotometro-m5` |
 
