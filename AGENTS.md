@@ -26,6 +26,7 @@ lib/i18n/        screen language (English default, Portuguese); every text writt
 lib/donate/      Pix BR Code payload + CRC16          — pure C++
 test/            Unity tests (native) and test_device_* (on target)
 hardware/placa-sensor/  KiCad 10 project of the sensor carrier PCB; fabrication files in fab/ (CC BY 4.0)
+hardware/case/   3D-print parts (GY-302 dome, cold-shoe stand): parametric FreeCAD script (MIT) + STL/3MF/STEP (CC BY 4.0)
 e2e/             pytest + pyserial against firmware built with test hooks
 ```
 
