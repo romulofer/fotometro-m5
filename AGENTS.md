@@ -42,7 +42,7 @@ PlatformIO lives at `~/.platformio/penv/bin/pio` if `pio` is not on PATH.
 | On-device tests | `pio test -e m5stickc-plus` |
 | E2E | `pio run -e m5stickc-plus-e2e -t upload && FOTOMETRO_PORT=/dev/ttyUSB0 pytest e2e/` |
 | Static analysis | `pio check` |
-| Release image | `scripts/release.sh` (merged `dist/fotometro-m5-vX.Y.Z.bin` for 0x0; `--flash` writes it to the Stick) |
+| Release image | `scripts/release.sh` (`scripts/` is local only, not in git) (merged `dist/fotometro-m5-vX.Y.Z.bin` for 0x0; `--flash` writes it to the Stick) |
 | Docs (PDFs, README screens) | `python scripts/make_docs.py docs` (needs reportlab), `python scripts/build_assembly_guide.py` (needs Chrome) |
 
 E2E tests reset the device settings to defaults (`reset-settings`); reflash the normal build afterwards.

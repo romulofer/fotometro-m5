@@ -70,7 +70,7 @@ pio run -e m5stickc-plus -t upload   # compilar e gravar
 pio test -e native                   # testes no PC
 ```
 
-`scripts/release.sh` gera um binário único, `dist/fotometro-m5-vX.Y.Z.bin`, para gravar a partir de 0x0:
+O binário pronto, `fotometro-m5-vX.Y.Z.bin` (arquivo único, gravado a partir de 0x0), fica nas [releases](https://github.com/romulofer/fotometro-m5/releases):
 
 ```sh
 esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
@@ -168,7 +168,7 @@ pio run -e m5stickc-plus -t upload   # compilar y grabar
 pio test -e native                   # pruebas en el PC
 ```
 
-`scripts/release.sh` genera un binario único, `dist/fotometro-m5-vX.Y.Z.bin`, para grabar desde 0x0:
+El binario listo, `fotometro-m5-vX.Y.Z.bin` (archivo único, se graba desde 0x0), está en las [releases](https://github.com/romulofer/fotometro-m5/releases):
 
 ```sh
 esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
@@ -266,7 +266,7 @@ pio run -e m5stickc-plus -t upload   # 编译并烧录
 pio test -e native                   # 在电脑上运行测试
 ```
 
-`scripts/release.sh` 生成单个合并固件 `dist/fotometro-m5-vX.Y.Z.bin`，从 0x0 开始烧录：
+现成的合并固件 `fotometro-m5-vX.Y.Z.bin`（单个文件，从 0x0 开始烧录）可在 [releases](https://github.com/romulofer/fotometro-m5/releases) 下载：
 
 ```sh
 esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
@@ -364,7 +364,7 @@ pio run -e m5stickc-plus -t upload   # собрать и прошить
 pio test -e native                   # тесты на компьютере
 ```
 
-`scripts/release.sh` создаёт единый образ `dist/fotometro-m5-vX.Y.Z.bin` для записи с адреса 0x0:
+Готовый единый образ `fotometro-m5-vX.Y.Z.bin` (записывается с адреса 0x0) есть на странице [releases](https://github.com/romulofer/fotometro-m5/releases):
 
 ```sh
 esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
@@ -462,7 +462,7 @@ pio run -e m5stickc-plus -t upload   # कंपाइल और फ़्लै
 pio test -e native                   # कंप्यूटर पर टेस्ट
 ```
 
-`scripts/release.sh` एक संयुक्त फ़ाइल `dist/fotometro-m5-vX.Y.Z.bin` बनाता है, जिसे 0x0 से फ़्लैश किया जाता है:
+तैयार संयुक्त फ़ाइल `fotometro-m5-vX.Y.Z.bin` (0x0 से फ़्लैश की जाती है) [releases](https://github.com/romulofer/fotometro-m5/releases) में मिलती है:
 
 ```sh
 esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin
@@ -566,7 +566,7 @@ pio test -e native                   # tests on the computer
 
 <div dir="rtl">
 
-`scripts/release.sh` ایک مشترکہ فائل `dist/fotometro-m5-vX.Y.Z.bin` بناتا ہے، جسے 0x0 سے فلیش کیا جاتا ہے:
+تیار مشترکہ فائل `fotometro-m5-vX.Y.Z.bin` (جسے 0x0 سے فلیش کیا جاتا ہے) [releases](https://github.com/romulofer/fotometro-m5/releases) میں موجود ہے:
 
 </div>
 
@@ -670,7 +670,7 @@ pio run -e m5stickc-plus -t upload   # build and flash
 pio test -e native                   # tests on the computer
 ```
 
-`scripts/release.sh` builds a single merged image, `dist/fotometro-m5-vX.Y.Z.bin`, to flash at 0x0:
+The ready-made merged image, `fotometro-m5-vX.Y.Z.bin` (one file, flashed at 0x0), is on the [releases](https://github.com/romulofer/fotometro-m5/releases) page:
 
 ```sh
 esptool.py --chip esp32 write_flash 0x0 fotometro-m5-v0.8.9.bin

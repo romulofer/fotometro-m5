@@ -90,7 +90,7 @@ build_src_filter = -<*>      ; não compila o src/ (que depende de Arduino) no h
 | Gravar | `pio run -e m5stickc-plus -t upload` |
 | Monitor serial | `pio device monitor` |
 | Testes no host | `pio test -e native` |
-| Binário de release | `scripts/release.sh` (gera `dist/fotometro-m5-vX.Y.Z.bin`; `--flash` grava no Stick) |
+| Binário de release | `scripts/release.sh` (gera `dist/fotometro-m5-vX.Y.Z.bin`; `--flash` grava no Stick). `scripts/` é **local, fora do git** (`.gitignore`) |
 
 ### Linux
 

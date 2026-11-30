@@ -8,7 +8,7 @@ a M5Stack está levando o M5Burner para a versão web.
 
 | Campo | Arquivo |
 |---|---|
-| FirmWare | `dist/fotometro-m5-v0.8.9.bin` (gerar com `scripts/release.sh`; 629264 bytes, gravado a partir de 0x0) |
+| FirmWare | `dist/fotometro-m5-v0.8.9.bin` (gerar com `scripts/release.sh`, local, fora do git; 629264 bytes, gravado a partir de 0x0) |
 | SHA-256 | `e588cbff455c0c92d67e5475c394a62ef7ae9cf9633a57c5f11768945260527b` |
 | Cover | `docs/images/capa.png` (512 × 512) |
 
