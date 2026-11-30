@@ -1,0 +1,9 @@
+.pio/
+.vscode/*
+!.vscode/extensions.json
+*.token
+.env
+*.bin
+__pycache__/
+.pytest_cache/
+dist/
