@@ -170,6 +170,7 @@ Itens, em ordem:
 | Calibração do difusor atual (rótulo `CALIB PLANO` / `CALIB DOMO`) | −3.0 … +3.0 EV em passos de 0.1 | 0.0 |
 | Timeout | 5, 10, 20, 30, 60 s, nunca | 10 s |
 | Brilho | 10, 25, 50, 75, 100% | 50% |
+| Idioma (`LANGUAGE` / `IDIOMA`) | ENGLISH / PORTUGUES; o menu muda na hora | ENGLISH |
 | Apoie | abre a tela de QR | — |
 | Sobre | abre a tela Sobre | — |
 | Debug | abre a tela de debug | — |
@@ -178,7 +179,7 @@ Itens, em ordem:
 
 Cada alteração é salva na NVS ao confirmar o item (não a cada passo, para poupar a flash). Se o timeout de inatividade vencer no meio de uma edição, a edição é confirmada e salva antes de dormir.
 
-O cabeçalho mostra a posição (`MENU 4/13`) e as dicas dos botões; durante a edição, o valor aparece entre `< >`.
+O cabeçalho mostra a posição (`MENU 4/14`) e as dicas dos botões; durante a edição, o valor aparece entre `< >`.
 
 ### 5.5 Outras telas
 
@@ -282,3 +283,5 @@ Conforme a pirâmide do `CLAUDE.md`. Específicos deste projeto:
 5. **Clique que acorda:** só acorda, não mede.
 6. **EV mostrado:** EV100 corrigido (`EV100_ef`).
 7. **Brilho:** níveis de 10, 25, 50, 75 e 100%, padrão 50% (decisão do Rômulo, 2026-11-30).
+8. **Pinos do sensor:** detecção automática (HAT G26/G0, Hat DLight G0/G26, Grove G32/G33) no boot e após medição com erro (2026-11-30).
+9. **Idioma da tela:** inglês (padrão) ou português, item `LANGUAGE`/`IDIOMA` no menu, salvo na NVS (chave `lang`). Textos sem acentos; cada texto é escrito nas duas línguas em `i18n::tr()` (2026-11-30).

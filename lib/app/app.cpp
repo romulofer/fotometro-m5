@@ -304,6 +304,9 @@ Actions App::step(int delta) {
                 clampInt(s.brightnessIdx + delta, 0, config::kBrightnessOptionCount - 1);
             a.applyBrightness = true;  // preview while editing
             break;
+        case MenuItem::Language:  // two options: any step toggles
+            s.language = s.language == i18n::Lang::En ? i18n::Lang::Pt : i18n::Lang::En;
+            break;
         default: break;
     }
     return a;

@@ -51,6 +51,7 @@ static void test_settings_round_trip_survives_reopen() {
     s.calTenths[1] = -5;
     s.timeoutIdx = 5;
     s.brightnessIdx = 4;  // not the default (2), so a lost value shows
+    s.language = i18n::Lang::Pt;  // not the default either
     TEST_ASSERT_TRUE(save(store, s));
 
     store.end();

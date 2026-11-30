@@ -104,6 +104,7 @@ src/main.cpp            # setup/loop, máquina de estados da UI
 lib/exposure/           # matemática de EV e escalas (C++ puro, SEM Arduino)
 lib/bh1750/             # driver I²C + auto-range
 lib/ui/                 # telas, menu, ícone de bateria
+lib/i18n/               # idioma da tela (EN/PT), i18n::tr()
 lib/power/              # deep sleep, brilho, bateria
 lib/settings/           # NVS (Preferences)
 test/test_exposure/     # testes Unity rodando no env native
@@ -168,9 +169,10 @@ Com `EV100` já corrigido pela calibração e pela compensação (`EV100_ef = EV
   - **Difusor:** sem domo / com domo
   - **Timeout do deep sleep** (padrão de 10 s)
   - **Brilho da tela** (10, 25, 50, 75 e 100%; padrão 50%)
+  - **Idioma:** ENGLISH (padrão) / PORTUGUES. O menu muda na hora
   - Calibração (offset do difusor atual)
   - **Desligar:** desliga por completo com **A longo** (o clique não faz nada, para evitar desligar sem querer)
-- Textos da tela **sem acentos** (as fontes usadas não têm esses caracteres; decisão do Rômulo).
+- Textos da tela em **inglês (padrão) ou português**, escolhidos no menu; cada texto é escrito nas duas línguas com `i18n::tr()` (`lib/i18n`). **Sem acentos** (as fontes usadas não têm esses caracteres; decisão do Rômulo).
 - Todas as configurações ficam salvas na NVS (`Preferences`) e sobrevivem ao deep sleep e a desligar o aparelho.
 - A tela mostra um indicador do difusor ativo (ex.: "PLANO" / "DOMO").
 - **Tema: tela preta com fonte verde**, estilo terminal/fósforo, em todas as telas (medição, menu, Sobre, debug):

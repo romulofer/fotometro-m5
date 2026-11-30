@@ -74,15 +74,17 @@ def test_settings_persist_across_reset(dev):
     dev.edit("diffuser", +1)     # flat -> dome
     dev.edit("brightness", +1)   # 50 % -> 75 %
     dev.edit("timeout", +1)      # 10 s -> 20 s
+    dev.edit("language", +1)     # English -> Portuguese
     before = dev.state()
     assert before["iso"] == pytest.approx(ref.iso(20), rel=1e-4)
     assert before["diffuser"] == "dome"
     assert before["brightness"] == 75
     assert before["timeout"] == 20
+    assert before["lang"] == "pt"
 
     dev.reset()
     after = dev.state()
-    for key in ("iso", "n", "diffuser", "brightness", "timeout", "mode"):
+    for key in ("iso", "n", "diffuser", "brightness", "timeout", "mode", "lang"):
         assert after[key] == before[key], key
 
 

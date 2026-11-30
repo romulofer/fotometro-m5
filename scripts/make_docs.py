@@ -168,7 +168,7 @@ def screen_reading():
 
 def screen_menu():
     s = Screen()
-    s.text(6, 4, "MENU 4/13", 8, DARK_GREEN)
+    s.text(6, 4, "MENU 4/14", 8, DARK_GREEN)
     s.text(234, 4, "B:prox PWR:ant", 8, DARK_GREEN, anchor="end")
     rows = [("ABERTURA", "f/8"), ("VELOCIDADE", "CALC"), ("COMPENSACAO", "0"),
             ("DIFUSOR", "PLANO"), ("CALIB PLANO", "0.0")]
@@ -382,7 +382,7 @@ def manual():
          "<b>B</b> clique: confirmar e voltar à lista<br/><b>B</b> longo: confirmar e sair do menu"],
     ], [85 * mm, 85 * mm]))
     st.append(Spacer(1, 5))
-    st.append(P("O cabeçalho mostra a posição na lista (ex.: <b>MENU 4/13</b>). Os itens, em ordem:"))
+    st.append(P("O cabeçalho mostra a posição na lista (ex.: <b>MENU 4/14</b>). Os itens, em ordem:"))
     st.append(table([
         ["Item", "O que ajusta", "Valores", "Padrão"],
         ["1 a 3", "<b>ISO</b>, <b>ABERTURA</b> e <b>VELOCIDADE</b>. O que está sendo calculado mostra "
@@ -398,12 +398,14 @@ def manual():
          "10 s"],
         ["8", "<b>BRILHO</b> da tela. Muda na hora, enquanto você edita.", "10, 25, 50, 75, 100%",
          "50%"],
-        ["9", "<b>APOIE</b>: QR codes de doação", "—", "—"],
-        ["10", "<b>SOBRE</b>: versão, autor, licença", "—", "—"],
-        ["11", "<b>DEBUG</b>: bateria e última leitura do sensor", "—", "—"],
-        ["12", "<b>DESLIGAR</b>: desliga o aparelho por completo, como segurar o PWR por 6 s. "
+        ["9", "<b>IDIOMA</b> (LANGUAGE): idioma da tela. Qualquer passo alterna, e o menu muda na "
+         "hora.", "ENGLISH / PORTUGUES", "ENGLISH"],
+        ["10", "<b>APOIE</b>: QR codes de doação", "—", "—"],
+        ["11", "<b>SOBRE</b>: versão, autor, licença", "—", "—"],
+        ["12", "<b>DEBUG</b>: bateria e última leitura do sensor", "—", "—"],
+        ["13", "<b>DESLIGAR</b>: desliga o aparelho por completo, como segurar o PWR por 6 s. "
          "Pede <b>A longo</b> (o clique não faz nada), para não desligar sem querer.", "—", "—"],
-        ["13", "<b>SAIR</b>: volta à tela de medição", "—", "—"],
+        ["14", "<b>SAIR</b>: volta à tela de medição", "—", "—"],
     ], [13 * mm, 80 * mm, 50 * mm, 27 * mm]))
     st.append(Spacer(1, 5))
     st.append(P("Os valores ficam salvos quando você confirma, e sobrevivem ao deep sleep e ao "
@@ -530,6 +532,9 @@ def roteiro():
     st.append(P("Antes de começar", "h2"))
     st += bullets([
         "O firmware atual já está gravado no Stick (versão v0.1.0 na tela SOBRE).",
+        "Tela em português: o aparelho sai de fábrica em inglês. Para trocar: <b>B longo</b> (MENU), "
+        "<b>B</b> 8 vezes até <b>LANGUAGE</b> (9/14), <b>A</b>, <b>A</b>, <b>B longo</b>. O roteiro "
+        "usa os textos em português.",
         "Configurações nos padrões: modo velocidade, ISO 400, f/8, 1/125, compensação 0, PLANO, "
         "calibração 0.0, timeout 10 s, brilho 50%. Se algo estiver diferente, ajuste pelo menu.",
         "Faça os testes num cômodo iluminado, com a luz estável (sem sol entrando e saindo de nuvens). "
@@ -614,18 +619,18 @@ def roteiro():
        "três modos. Isso é esperado.")
     test(st, "T8", "Navegar no menu", "mesa.", [
         (1, "<b>B longo</b> (~1 s).",
-         "O menu abre enquanto você ainda segura. Cabeçalho: <b>MENU 1/13</b> e "
+         "O menu abre enquanto você ainda segura. Cabeçalho: <b>MENU 1/14</b> e "
          "<b>B:prox PWR:ant</b>. Primeira linha (<b>ISO</b>, ISO 400) invertida."),
         (2, "Clique no <b>B</b> 3 vezes.",
-         "2/13 ABERTURA (f/8), 3/13 VELOCIDADE (<b>CALC</b>), <b>4/13 COMPENSACAO</b> (0)."),
+         "2/14 ABERTURA (f/8), 3/14 VELOCIDADE (<b>CALC</b>), <b>4/14 COMPENSACAO</b> (0)."),
         (3, "Clique no <b>PWR</b> 4 vezes.",
-         "Volta ao 3/13, 2/13, 1/13 e dá a volta para o <b>13/13 SAIR</b>."),
+         "Volta ao 3/14, 2/14, 1/14 e dá a volta para o <b>14/14 SAIR</b>."),
         (4, "Clique no <b>A</b> (em SAIR).", "Volta à tela de medição."),
         (5, "<b>B longo</b>; depois <b>B longo</b> de novo.",
-         "Abre o menu em 1/13 e fecha de volta para a medição."),
+         "Abre o menu em 1/14 e fecha de volta para a medição."),
     ])
     test(st, "T9", "O valor calculado não é editável", "mesa.", [
-        (1, "<b>B longo</b>, <b>B</b> 2 vezes (VELOCIDADE, 3/13).", "Valor <b>CALC</b>."),
+        (1, "<b>B longo</b>, <b>B</b> 2 vezes (VELOCIDADE, 3/14).", "Valor <b>CALC</b>."),
         (2, "Clique no <b>A</b>.", "Nada muda: não aparece <b>&lt; &gt;</b> nem EDITA."),
         (3, "<b>B longo</b>; na medição, <b>B</b> 1 vez (modo abertura); de novo <b>B longo</b> e "
             "<b>B</b> 1 vez.", "Agora <b>ABERTURA</b> mostra CALC e VELOCIDADE mostra o valor fixo."),
@@ -642,7 +647,7 @@ def roteiro():
         (6, "Volte a ISO 400 (menu ou ajuste rápido).", "ISO 400 de novo."),
     ])
     test(st, "T11", "Compensação", "mesa. Com uma leitura na tela.", [
-        (1, "Menu, <b>B</b> 3 vezes (COMPENSACAO, 4/13), <b>A</b> para editar, <b>A</b> 3 vezes.",
+        (1, "Menu, <b>B</b> 3 vezes (COMPENSACAO, 4/14), <b>A</b> para editar, <b>A</b> 3 vezes.",
          "<b>&lt; +1/3 &gt;</b>, <b>+2/3</b>, <b>+1</b>."),
         (2, "<b>B longo</b> (confirma e sai).",
          "No topo aparece <b>COMP +1</b>. O valor calculado fica <b>1 ponto mais lento</b> (ex.: "
@@ -653,8 +658,8 @@ def roteiro():
          "Para em <b>+3</b> (limite). Clicando no PWR, para em <b>-3</b>. Volte a 0."),
     ])
     test(st, "T12", "Difusor e calibração separada", "mesa. Com uma leitura na tela.", [
-        (1, "Menu, <b>B</b> 5 vezes até <b>CALIB PLANO</b> (6/13).", "Valor <b>0.0</b>."),
-        (2, "<b>PWR</b> 1 vez (DIFUSOR, 5/13), <b>A</b> para editar, <b>A</b> 1 vez, <b>B</b> clique.",
+        (1, "Menu, <b>B</b> 5 vezes até <b>CALIB PLANO</b> (6/14).", "Valor <b>0.0</b>."),
+        (2, "<b>PWR</b> 1 vez (DIFUSOR, 5/14), <b>A</b> para editar, <b>A</b> 1 vez, <b>B</b> clique.",
          "DIFUSOR = <b>DOMO</b>. O item de baixo passa a se chamar <b>CALIB DOMO</b>."),
         (3, "<b>B</b> 1 vez (CALIB DOMO), <b>A</b> para editar, <b>A</b> 3 vezes, <b>B</b> clique.",
          "CALIB DOMO = <b>+0.3</b>."),
@@ -667,7 +672,7 @@ def roteiro():
         (7, "Deixe CALIB DOMO em 0.0 e o difusor em PLANO.", "Topo: <b>PLANO</b>."),
     ])
     test(st, "T13", "Brilho: menu e atalho", "mesa, num ambiente não muito claro.", [
-        (1, "Menu, <b>B</b> 7 vezes (BRILHO, 8/13), <b>A</b> para editar.", "<b>&lt; 50% &gt;</b>."),
+        (1, "Menu, <b>B</b> 7 vezes (BRILHO, 8/14), <b>A</b> para editar.", "<b>&lt; 50% &gt;</b>."),
         (2, "<b>A</b> 2 vezes, devagar.",
          "75, <b>100%</b>: a tela clareia a cada passo, já durante a edição."),
         (3, "<b>PWR</b> 2 vezes; <b>B longo</b>.", "Volta a 50% e sai do menu."),
@@ -677,7 +682,7 @@ def roteiro():
         (5, "Opcional: deixe em 75%, espere dormir, acorde com A.", "Acorda com o brilho em 75%."),
     ])
     test(st, "T14", "Timeout de 5 s e acordar", "mesa.", [
-        (1, "Menu, <b>B</b> 6 vezes (TIMEOUT, 7/13), <b>A</b>, <b>PWR</b> 1 vez.",
+        (1, "Menu, <b>B</b> 6 vezes (TIMEOUT, 7/14), <b>A</b>, <b>PWR</b> 1 vez.",
          "<b>&lt; 5 s &gt;</b>."),
         (2, "<b>B longo</b> para sair e dispare o cronômetro.",
          "Em cerca de 3 s o brilho cai; em cerca de 5 s a tela apaga."),
@@ -703,7 +708,7 @@ def roteiro():
     ])
     test(st, "T17", "Bateria, carga e Debug", "mesa.", [
         (1, "Ligue o cabo USB-C.", "Em até ~5 s aparece um <b>raio</b> ao lado do ícone da bateria."),
-        (2, "Menu, <b>PWR</b> 3 vezes (DEBUG, 11/13), <b>A</b>.",
+        (2, "Menu, <b>PWR</b> 3 vezes (DEBUG, 12/14), <b>A</b>.",
          "<b>BAT … mV  … mA</b> (mA positivo carregando), <b>NIVEL</b> e <b>MEDIA</b>, "
          "<b>CARREGANDO</b>, a última leitura (<b>RAW … MT … H</b> ou <b>H2</b>, <b>LUX …</b>) e "
          "<b>SONO …</b>, e embaixo <b>A: volta</b> e <b>DESC …</b>. Os números da bateria mudam a "
@@ -715,7 +720,7 @@ def roteiro():
        "média suaviza. Se a última leitura foi com pouca luz (menos de ~10 lux), o modo é H2 com "
        "MT 254.")
     test(st, "T18", "Tela Apoie e QR", "na mão, tela virada para a câmera do celular.", [
-        (1, "Menu, <b>PWR</b> 5 vezes (APOIE, 9/13), <b>A</b>.",
+        (1, "Menu, <b>PWR</b> 5 vezes (APOIE, 10/14), <b>A</b>.",
          "Página do <b>Pix</b>: QR preto em fundo branco à esquerda, com borda branca, e <b>Pix</b> "
          "embaixo. À direita, a chave em duas linhas (<b>rsendoromulo</b> / <b>@gmail.com</b>), "
          "<b>B: troca</b> e <b>A: volta</b>."),
@@ -732,7 +737,7 @@ def roteiro():
        "aumente o brilho (A longo na tela de medição antes de entrar), aproxime e afaste devagar e "
        "anote a distância. Aperte algo a cada poucos segundos para o aparelho não dormir (10 s).")
     test(st, "T19", "Sobre", "mesa.", [
-        (1, "No menu, <b>B</b> 1 vez (SOBRE, 10/13), <b>A</b>.",
+        (1, "No menu, <b>B</b> 1 vez (SOBRE, 11/14), <b>A</b>.",
          "<b>Fotometro M5</b>, <b>v0.1.0</b>, <b>Romulo Fernandes Evangelista</b>, "
          "<b>MIT / CC BY 4.0</b>, <b>github.com/romulofer</b> e <b>/fotometro-m5</b> em duas "
          "linhas, <b>A: volta</b> no canto. Tudo legível, nada cortado na borda."),
@@ -748,7 +753,7 @@ def roteiro():
          "Anote se ele liga sozinho. Esse comportamento é do chip de energia, não do firmware."),
     ])
     test(st, "T21", "DESLIGAR pelo menu", "mesa. <b>Cabo USB desconectado.</b>", [
-        (1, "Menu, <b>PWR</b> 2 vezes (DESLIGAR, 12/13).", "Valor à direita: <b>A longo</b>."),
+        (1, "Menu, <b>PWR</b> 2 vezes (DESLIGAR, 13/14).", "Valor à direita: <b>A longo</b>."),
         (2, "Clique no <b>A</b>.", "Nada acontece: o clique não desliga."),
         (3, "<b>A longo</b>.", "A tela apaga. O A e o B não acordam."),
         (4, "Segure o <b>PWR</b> por 2 s.", "Liga a frio, com as configurações de antes."),
@@ -779,6 +784,17 @@ def roteiro():
          "Mede normalmente."),
     ], "Não tire nem recoloque fios com o aparelho ligado: um fio no pino errado do conector pode "
        "travar o boot ou causar curto.")
+
+    test(st, "T25", "Idioma da tela", "na mão.", [
+        (1, "Menu, <b>B</b> 8 vezes (IDIOMA, 9/14), <b>A</b>.", "<b>&lt; PORTUGUES &gt;</b>."),
+        (2, "<b>A</b> 1 vez.", "O menu passa na hora para inglês: <b>LANGUAGE</b>, "
+         "<b>&lt; ENGLISH &gt;</b>, cabeçalho <b>EDIT</b>."),
+        (3, "<b>B</b> longo (confirma e sai do menu).",
+         "Medição em inglês: <b>FLAT</b> no topo, <b>CALC</b> / <b>SPEED</b> ao lado do resultado."),
+        (4, "Espere dormir, acorde com <b>A</b>.", "Continua em inglês (ficou salvo)."),
+        (5, "Menu, <b>B</b> 8 vezes (LANGUAGE), <b>A</b>, <b>A</b>, <b>B</b> longo.",
+         "Volta para português: <b>PLANO</b>, <b>VELOC</b>."),
+    ])
 
     st.append(P("Na rua (antes de cada versão)", "h1"))
     st += bullets([

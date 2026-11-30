@@ -17,6 +17,8 @@
 
 namespace ui {
 
+using i18n::tr;
+
 namespace {
 
 using app::MenuItem;
@@ -123,7 +125,7 @@ void Renderer::drawMeasure(const app::App& a, const BatteryStatus& battery) {
     // Top line: diffuser, compensation (if any), battery.
     canvas_.setFont(kSmall);
     canvas_.setTextColor(theme::kSecondary);
-    canvas_.drawString(app::diffuserName(s.diffuser), kMargin, kTopY);
+    canvas_.drawString(app::diffuserName(s.diffuser, s.language), kMargin, kTopY);
     if (s.compThirds != 0) {
         char comp[12];  // "+3", "-2 2/3"...
         app::formatCompensation(s.compThirds, comp, sizeof comp);
@@ -167,7 +169,7 @@ void Renderer::drawMeasure(const app::App& a, const BatteryStatus& battery) {
     canvas_.setFont(kSmall);
     canvas_.setTextColor(theme::kSecondary);
     if (s.mode != Param::Iso) {
-        const char* name = app::paramShortName(s.mode);
+        const char* name = app::paramShortName(s.mode, s.language);
         const int32_t right = canvas_.width() - kMargin;
         canvas_.drawString("CALC", right - canvas_.textWidth("CALC"), kCalcY + 4);
         canvas_.drawString(name, right - canvas_.textWidth(name), kCalcY + 4 + kSmallLineH);
@@ -192,12 +194,13 @@ void Renderer::drawMeasure(const app::App& a, const BatteryStatus& battery) {
     canvas_.setTextColor(theme::kSecondary);
     if (quick) {
         canvas_.setTextColor(theme::kPrimary);
-        canvas_.drawString("A:+  B:-  PWR:prox", kMargin, kBottomY);
+        canvas_.drawString(tr(s.language, "A:+  B:-  PWR:next", "A:+  B:-  PWR:prox"), kMargin,
+                           kBottomY);
     } else {
         switch (a.measureState()) {
             case app::MeasureState::Measuring: canvas_.drawString("...", kMargin, kBottomY); break;
             case app::MeasureState::NoSensor:
-                drawInverted("SEM SENSOR", kMargin, kBottomY, kSmall);
+                drawInverted(tr(s.language, "NO SENSOR", "SEM SENSOR"), kMargin, kBottomY, kSmall);
                 break;
             default: {
                 exposure::formatEv100(a.ev100ef(), buf, sizeof buf);
@@ -221,11 +224,12 @@ void Renderer::drawMenu(const app::App& a) {
     canvas_.setTextColor(theme::kSecondary);
     const int sel = static_cast<int>(a.menuItem());
     if (a.editing()) {
-        canvas_.drawString("EDITA  A:+  PWR:-  B:ok", kMargin, kTopY);
+        canvas_.drawString(tr(s.language, "EDIT  A:+  PWR:-  B:ok", "EDITA  A:+  PWR:-  B:ok"),
+                           kMargin, kTopY);
     } else {
         snprintf(buf, sizeof buf, "MENU %d/%d", sel + 1, app::kMenuItemCount);
         canvas_.drawString(buf, kMargin, kTopY);
-        const char* hint = "B:prox PWR:ant";
+        const char* hint = tr(s.language, "B:next PWR:prev", "B:prox PWR:ant");
         canvas_.drawString(hint, canvas_.width() - kMargin - canvas_.textWidth(hint), kTopY);
     }
 
@@ -266,6 +270,7 @@ void Renderer::drawMenu(const app::App& a) {
 }
 
 void Renderer::drawSupport(const app::App& a) {
+    const i18n::Lang lang = a.settings().language;
     const bool pix = a.supportPage() == 0;  // Pix first
     canvas_.setFont(kSmall);
     if (pix) {
@@ -275,7 +280,7 @@ void Renderer::drawSupport(const app::App& a) {
         } else {  // invalid Pix data in config.h
             canvas_.drawRect(kQrX, kQrY, kQrSize, kQrSize, theme::kSecondary);
             canvas_.setTextColor(theme::kSecondary);
-            canvas_.drawString("ERRO PIX", kQrX + 20, kQrY + kQrSize / 2 - 8);
+            canvas_.drawString(tr(lang, "PIX ERROR", "ERRO PIX"), kQrX + 20, kQrY + kQrSize / 2 - 8);
         }
     } else {
         canvas_.qrcode(config::kBuyMeACoffeeUrl, kQrX, kQrY, kQrSize, 1, /*margin=*/true);
@@ -301,11 +306,11 @@ void Renderer::drawSupport(const app::App& a) {
             canvas_.drawString(config::kPixKey, kSupportTextX, kQrY + 8);
         }
     }
-    canvas_.drawString("B: troca", kSupportTextX, kHintY - kSmallLineH);
-    canvas_.drawString("A: volta", kSupportTextX, kHintY);
+    canvas_.drawString(tr(lang, "B: switch", "B: troca"), kSupportTextX, kHintY - kSmallLineH);
+    canvas_.drawString(tr(lang, "A: back", "A: volta"), kSupportTextX, kHintY);
 }
 
-void Renderer::drawAbout() {
+void Renderer::drawAbout(i18n::Lang lang) {
     canvas_.setFont(kMedium);
     canvas_.setTextColor(theme::kPrimary);
     canvas_.drawString("Fotometro M5", kMargin, 4);
@@ -332,11 +337,11 @@ void Renderer::drawAbout() {
     } else {
         line(url);
     }
-    canvas_.drawString("A: volta", canvas_.width() - kMargin - canvas_.textWidth("A: volta"),
-                       kHintY);
+    const char* back = tr(lang, "A: back", "A: volta");
+    canvas_.drawString(back, canvas_.width() - kMargin - canvas_.textWidth(back), kHintY);
 }
 
-void Renderer::drawDebug(const DebugInfo& d) {
+void Renderer::drawDebug(const DebugInfo& d, i18n::Lang lang) {
     canvas_.setFont(kSmall);
     canvas_.setTextColor(theme::kSecondary);
     char buf[40];
@@ -347,20 +352,21 @@ void Renderer::drawDebug(const DebugInfo& d) {
     };
     snprintf(buf, sizeof buf, "BAT %d mV  %ld mA", d.batteryMv, static_cast<long>(d.batteryMa));
     line(buf);
-    snprintf(buf, sizeof buf, "NIVEL %d%%  MEDIA %d%%", d.rawLevel, d.smoothLevel);
+    snprintf(buf, sizeof buf, "%s %d%%  %s %d%%", tr(lang, "LEVEL", "NIVEL"), d.rawLevel,
+             tr(lang, "AVG", "MEDIA"), d.smoothLevel);
     line(buf);
-    line(d.charging ? "CARREGANDO" : "NAO CARREGANDO");
+    line(d.charging ? tr(lang, "CHARGING", "CARREGANDO") : tr(lang, "NOT CHARGING", "NAO CARREGANDO"));
     if (d.hasReading) {
         snprintf(buf, sizeof buf, "RAW %u  MT %u  %s", d.raw, d.mtreg, d.hres2 ? "H2" : "H");
         line(buf);
         snprintf(buf, sizeof buf, "LUX %.2f", static_cast<double>(d.lux));
         line(buf);
     } else {
-        line("SEM LEITURA");
+        line(tr(lang, "NO READING", "SEM LEITURA"));
     }
-    line(power::formatSleepLine(d.sleepMa, d.sleepSeconds, buf, sizeof buf));
-    canvas_.drawString("A: volta", kMargin, kHintY);
-    power::formatDischargeLine(d.dischargedMah, buf, sizeof buf);
+    line(power::formatSleepLine(d.sleepMa, d.sleepSeconds, lang, buf, sizeof buf));
+    canvas_.drawString(tr(lang, "A: back", "A: volta"), kMargin, kHintY);
+    power::formatDischargeLine(d.dischargedMah, lang, buf, sizeof buf);
     canvas_.drawString(buf, canvas_.width() - kMargin - canvas_.textWidth(buf), kHintY);
 }
 
@@ -372,8 +378,8 @@ void Renderer::draw(const app::App& a, const BatteryStatus& battery, const Debug
         case app::Screen::Measure: drawMeasure(a, battery); break;
         case app::Screen::Menu: drawMenu(a); break;
         case app::Screen::Support: drawSupport(a); break;
-        case app::Screen::About: drawAbout(); break;
-        case app::Screen::Debug: drawDebug(debug); break;
+        case app::Screen::About: drawAbout(a.settings().language); break;
+        case app::Screen::Debug: drawDebug(debug, a.settings().language); break;
     }
     canvas_.pushSprite(display_, 0, 0);
 }

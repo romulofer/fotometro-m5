@@ -48,17 +48,25 @@ static void test_average_rejects_a_cleared_counter() {
     TEST_ASSERT_FALSE(averageDischargeMa(12.0f, 1.0f, 8 * 3600, 600).has_value());
 }
 
+using i18n::Lang;
+
 static void test_sleep_line() {
     char buf[32];
-    TEST_ASSERT_EQUAL_STRING("SONO --", formatSleepLine(std::nullopt, 0, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("SLEEP --",
+                             formatSleepLine(std::nullopt, 0, Lang::En, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("SLEEP 0.42 mA 8.2 h",
+                             formatSleepLine(0.4213f, 8 * 3600 + 720, Lang::En, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("SONO --", formatSleepLine(std::nullopt, 0, Lang::Pt, buf, sizeof buf));
     TEST_ASSERT_EQUAL_STRING("SONO 0.42 mA 8.2 h",
-                             formatSleepLine(0.4213f, 8 * 3600 + 720, buf, sizeof buf));
+                             formatSleepLine(0.4213f, 8 * 3600 + 720, Lang::Pt, buf, sizeof buf));
 }
 
 static void test_discharge_line() {
     char buf[32];
-    TEST_ASSERT_EQUAL_STRING("DESC --", formatDischargeLine(std::nullopt, buf, sizeof buf));
-    TEST_ASSERT_EQUAL_STRING("DESC 12.3 mAh", formatDischargeLine(12.34f, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("USED --", formatDischargeLine(std::nullopt, Lang::En, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("USED 12.3 mAh", formatDischargeLine(12.34f, Lang::En, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("DESC --", formatDischargeLine(std::nullopt, Lang::Pt, buf, sizeof buf));
+    TEST_ASSERT_EQUAL_STRING("DESC 12.3 mAh", formatDischargeLine(12.34f, Lang::Pt, buf, sizeof buf));
 }
 
 int main() {

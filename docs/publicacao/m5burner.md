@@ -31,7 +31,7 @@ detected automatically).
 Fix two of ISO, aperture and shutter speed; the meter calculates the third,
 rounded to 1/3 stops, with the EV and OVER/UNDER warnings. Flat or dome
 diffuser with separate calibration, deep sleep after 10 s (wake with button A),
-battery indicator.
+battery indicator. Screen in English or Portuguese.
 
 Buttons: A = measure, B = choose what is calculated, PWR = quick edit,
 long B = menu. Manual and source: github.com/romulofer/fotometro-m5
@@ -50,7 +50,7 @@ detectado sozinho).
 Fixe dois entre ISO, abertura e velocidade; o fotômetro calcula o terceiro,
 em terços de ponto, com o EV e avisos OVER/UNDER. Difusor plano ou domo com
 calibração separada, deep sleep após 10 s (acorda no botão A), indicador de
-bateria.
+bateria. Tela em inglês ou português (menu LANGUAGE).
 
 Manual e código: github.com/romulofer/fotometro-m5
 MIT (código) / CC BY 4.0 (hardware e docs). Autor: Rômulo Fernandes Evangelista.

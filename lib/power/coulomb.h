@@ -10,6 +10,8 @@
 #include <cstdint>
 #include <optional>
 
+#include "i18n.h"
+
 namespace power {
 
 // mAh for a raw 32-bit coulomb count (AXP192 datasheet:
@@ -27,8 +29,9 @@ std::optional<float> averageDischargeMa(float mahBefore, float mahAfter, int64_t
                                         int64_t minSeconds);
 
 // "SONO 0.42 mA 8.2 h" or "SONO --".
-char* formatSleepLine(std::optional<float> ma, int64_t seconds, char* buf, size_t size);
+char* formatSleepLine(std::optional<float> ma, int64_t seconds, i18n::Lang lang, char* buf,
+                      size_t size);
 // "DESC 12.3 mAh" (discharged since the last charge) or "DESC --".
-char* formatDischargeLine(std::optional<float> mah, char* buf, size_t size);
+char* formatDischargeLine(std::optional<float> mah, i18n::Lang lang, char* buf, size_t size);
 
 }  // namespace power

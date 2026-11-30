@@ -30,23 +30,26 @@ std::optional<float> averageDischargeMa(float mahBefore, float mahAfter, int64_t
     return (mahAfter - mahBefore) * kSecondsPerHour / static_cast<float>(seconds);
 }
 
-char* formatSleepLine(std::optional<float> ma, int64_t seconds, char* buf, size_t size) {
+char* formatSleepLine(std::optional<float> ma, int64_t seconds, i18n::Lang lang, char* buf,
+                      size_t size) {
     if (size == 0) return buf;
+    const char* word = i18n::tr(lang, "SLEEP", "SONO");
     if (!ma) {
-        std::snprintf(buf, size, "SONO --");
+        std::snprintf(buf, size, "%s --", word);
     } else {
-        std::snprintf(buf, size, "SONO %.2f mA %.1f h", static_cast<double>(*ma),
+        std::snprintf(buf, size, "%s %.2f mA %.1f h", word, static_cast<double>(*ma),
                       static_cast<double>(seconds) / static_cast<double>(kSecondsPerHour));
     }
     return buf;
 }
 
-char* formatDischargeLine(std::optional<float> mah, char* buf, size_t size) {
+char* formatDischargeLine(std::optional<float> mah, i18n::Lang lang, char* buf, size_t size) {
     if (size == 0) return buf;
+    const char* word = i18n::tr(lang, "USED", "DESC");
     if (!mah) {
-        std::snprintf(buf, size, "DESC --");
+        std::snprintf(buf, size, "%s --", word);
     } else {
-        std::snprintf(buf, size, "DESC %.1f mAh", static_cast<double>(*mah));
+        std::snprintf(buf, size, "%s %.1f mAh", word, static_cast<double>(*mah));
     }
     return buf;
 }

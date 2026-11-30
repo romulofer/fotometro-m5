@@ -74,7 +74,7 @@ static void test_state_json_without_reading() {
         "{\"mode\":\"shutter\",\"iso\":400,\"n\":8,\"t\":null,\"ev\":null,\"flag\":\"none\","
         "\"diffuser\":\"flat\",\"battery\":null,\"brightness\":50,\"timeout\":10,"
         "\"comp\":0,\"screen\":\"measure\",\"menu\":0,\"editing\":false,\"measure\":\"none\","
-        "\"focus\":null}",
+        "\"focus\":null,\"lang\":\"en\"}",
         buf);
 }
 

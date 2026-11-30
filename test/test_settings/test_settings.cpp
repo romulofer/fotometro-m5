@@ -46,6 +46,7 @@ Settings custom() {
     s.calTenths[1] = -7;
     s.timeoutIdx = 5;
     s.brightnessIdx = 4;
+    s.language = i18n::Lang::Pt;  // not the default
     return s;
 }
 
@@ -69,6 +70,7 @@ static void test_defaults() {
     TEST_ASSERT_EQUAL(10, timeoutSeconds(s));
     TEST_ASSERT_EQUAL(10000u, timeoutMs(s));
     TEST_ASSERT_EQUAL(50, brightnessPercent(s));
+    TEST_ASSERT_EQUAL(static_cast<int>(i18n::Lang::En), static_cast<int>(s.language));
 }
 
 static void test_defaults_are_valid() { TEST_ASSERT_TRUE(validate(defaults()) == defaults()); }
@@ -133,6 +135,12 @@ static void test_validate_resets_each_invalid_field_alone() {
     s = c;
     s.diffuser = static_cast<Diffuser>(2);
     TEST_ASSERT_EQUAL(static_cast<int>(d.diffuser), static_cast<int>(validate(s).diffuser));
+
+    s = c;
+    s.language = static_cast<i18n::Lang>(5);
+    v = validate(s);
+    TEST_ASSERT_EQUAL(static_cast<int>(d.language), static_cast<int>(v.language));
+    TEST_ASSERT_EQUAL(c.isoIdx, v.isoIdx);
 }
 
 // ---- Derived values ----
@@ -222,6 +230,7 @@ static void test_invalid_stored_values_fall_back_to_defaults() {
     store.data["diffuser"] = 9;
     store.data["calDome"] = 1000;
     store.data["timeout"] = 42;
+    store.data["lang"] = 7;
     Settings s = load(store);
     const Settings d = defaults();
     TEST_ASSERT_EQUAL(d.isoIdx, s.isoIdx);
@@ -229,9 +238,27 @@ static void test_invalid_stored_values_fall_back_to_defaults() {
     TEST_ASSERT_EQUAL(static_cast<int>(d.diffuser), static_cast<int>(s.diffuser));
     TEST_ASSERT_EQUAL(0, s.calTenths[1]);
     TEST_ASSERT_EQUAL(d.timeoutIdx, s.timeoutIdx);
+    TEST_ASSERT_EQUAL(static_cast<int>(d.language), static_cast<int>(s.language));
     // untouched fields survive
     TEST_ASSERT_EQUAL(custom().shutterIdx, s.shutterIdx);
     TEST_ASSERT_EQUAL(custom().calTenths[0], s.calTenths[0]);
+}
+
+static void test_language_is_saved_and_loaded() {
+    FakeStore store;
+    TEST_ASSERT_TRUE(save(store, custom()));
+    TEST_ASSERT_EQUAL(static_cast<int>(i18n::Lang::Pt), store.data["lang"]);
+    TEST_ASSERT_EQUAL(static_cast<int>(i18n::Lang::Pt), static_cast<int>(load(store).language));
+}
+
+// Settings saved before the language option existed load as English.
+static void test_missing_language_key_gives_english() {
+    FakeStore store;
+    save(store, custom());
+    store.data.erase("lang");
+    const Settings s = load(store);
+    TEST_ASSERT_EQUAL(static_cast<int>(i18n::Lang::En), static_cast<int>(s.language));
+    TEST_ASSERT_EQUAL(custom().isoIdx, s.isoIdx);
 }
 
 static void test_missing_key_uses_default_others_kept() {
@@ -269,6 +296,8 @@ int main() {
     RUN_TEST(test_save_validates_before_writing);
     RUN_TEST(test_save_reports_write_failure);
     RUN_TEST(test_invalid_stored_values_fall_back_to_defaults);
+    RUN_TEST(test_language_is_saved_and_loaded);
+    RUN_TEST(test_missing_language_key_gives_english);
     RUN_TEST(test_missing_key_uses_default_others_kept);
     RUN_TEST(test_schema_mismatch_discards_everything);
     return UNITY_END();

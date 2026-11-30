@@ -13,6 +13,7 @@
 #include <optional>
 
 #include "app.h"
+#include "i18n.h"
 
 namespace ui {
 
@@ -48,8 +49,8 @@ private:
     void drawMeasure(const app::App& app, const BatteryStatus& battery);
     void drawMenu(const app::App& app);
     void drawSupport(const app::App& app);
-    void drawAbout();
-    void drawDebug(const DebugInfo& d);
+    void drawAbout(i18n::Lang lang);
+    void drawDebug(const DebugInfo& d, i18n::Lang lang);
     void drawBattery(const BatteryStatus& b, int32_t right, int32_t y);
     void drawInverted(const char* text, int32_t x, int32_t y, const lgfx::IFont* font);
 

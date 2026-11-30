@@ -30,6 +30,7 @@ O **Fotômetro M5** é um fotômetro de **luz incidente** para fotografia analó
 - Ajuste rápido dos valores fixos sem abrir o menu.
 - Deep sleep por inatividade (5 a 60 s, ou nunca); ao acordar, a última leitura volta à tela.
 - Tela preta e verde, brilho ajustável, rotação automática.
+- Textos da tela em inglês ou português (menu LANGUAGE / IDIOMA; vem em inglês).
 - Tela de debug com a bateria e o consumo médio em deep sleep.
 
 ### Materiais
@@ -126,6 +127,7 @@ https://github.com/romulofer/fotometro-m5
 - Ajuste rápido de los valores fijos sin abrir el menú.
 - Deep sleep por inactividad (5 a 60 s, o nunca); al despertar, la última lectura vuelve a la pantalla.
 - Pantalla negra y verde, brillo ajustable, rotación automática.
+- Textos de pantalla en inglés o portugués (menú LANGUAGE; viene en inglés).
 - Pantalla de depuración con la batería y el consumo medio en deep sleep.
 
 ### Materiales
@@ -222,6 +224,7 @@ https://github.com/romulofer/fotometro-m5
 - 无需进入菜单即可快速调整固定值。
 - 无操作时进入深度睡眠（5 到 60 秒，或从不）；唤醒后显示上一次读数。
 - 黑底绿字界面，亮度可调，自动旋转。
+- 屏幕文字可选英语或葡萄牙语（菜单 LANGUAGE；默认英语）。
 - 调试界面显示电池状态和深度睡眠的平均电流。
 
 ### 材料
@@ -318,6 +321,7 @@ https://github.com/romulofer/fotometro-m5
 - Быстрая настройка фиксированных значений без входа в меню.
 - Глубокий сон при бездействии (от 5 до 60 с или никогда); после пробуждения на экране последний замер.
 - Чёрно-зелёный экран, регулируемая яркость, автоповорот.
+- Надписи на экране на английском или португальском (меню LANGUAGE; по умолчанию английский).
 - Отладочный экран с данными батареи и средним током во сне.
 
 ### Материалы
@@ -414,6 +418,7 @@ https://github.com/romulofer/fotometro-m5
 - मेनू खोले बिना तय मानों को जल्दी बदलना।
 - निष्क्रियता पर डीप स्लीप (5 से 60 सेकंड, या कभी नहीं); जागने पर पिछली रीडिंग स्क्रीन पर लौटती है।
 - काली और हरी स्क्रीन, समायोज्य चमक, स्वचालित घुमाव।
+- स्क्रीन के शब्द अंग्रेज़ी या पुर्तगाली में (मेनू LANGUAGE; डिफ़ॉल्ट अंग्रेज़ी)।
 - डीबग स्क्रीन पर बैटरी की जानकारी और डीप स्लीप में औसत करंट।
 
 ### सामग्री
@@ -512,6 +517,7 @@ https://github.com/romulofer/fotometro-m5
 - مینو کھولے بغیر مقررہ قدروں کو جلدی بدلنا۔
 - بےکاری پر ڈیپ سلیپ (5 سے 60 سیکنڈ، یا کبھی نہیں)؛ جاگنے پر پچھلی ریڈنگ اسکرین پر واپس آتی ہے۔
 - سیاہ اور سبز اسکرین، قابلِ تبدیل چمک، خودکار گھماؤ۔
+- اسکرین کی تحریر انگریزی یا پرتگالی میں (مینو LANGUAGE؛ طے شدہ انگریزی)۔
 - ڈیبگ اسکرین پر بیٹری کی معلومات اور ڈیپ سلیپ میں اوسط کرنٹ۔
 
 ### سامان
@@ -618,6 +624,7 @@ https://github.com/romulofer/fotometro-m5
 - Quick edit of the fixed values without opening the menu.
 - Deep sleep after inactivity (5 to 60 s, or never); on wake, the last reading is back on screen.
 - Black-and-green screen, adjustable brightness, automatic rotation.
+- On-screen text in English or Portuguese (LANGUAGE menu item; English by default).
 - Debug screen with the battery and the average deep-sleep current.
 
 ### Parts

@@ -23,6 +23,7 @@ constexpr const char* kKeyCalFlat = "calFlat";
 constexpr const char* kKeyCalDome = "calDome";
 constexpr const char* kKeyTimeout = "timeout";
 constexpr const char* kKeyBrightness = "brightness";
+constexpr const char* kKeyLanguage = "lang";
 
 constexpr int kModeCount = 3;
 constexpr int kDiffuserCount = 2;
@@ -50,7 +51,7 @@ bool operator==(const Settings& a, const Settings& b) {
            a.shutterIdx == b.shutterIdx && a.compThirds == b.compThirds &&
            a.diffuser == b.diffuser && a.calTenths[0] == b.calTenths[0] &&
            a.calTenths[1] == b.calTenths[1] && a.timeoutIdx == b.timeoutIdx &&
-           a.brightnessIdx == b.brightnessIdx;
+           a.brightnessIdx == b.brightnessIdx && a.language == b.language;
 }
 
 Settings defaults() {
@@ -65,6 +66,7 @@ Settings defaults() {
     s.calTenths[1] = 0;
     s.timeoutIdx = config::kDefaultTimeoutIdx;
     s.brightnessIdx = config::kDefaultBrightnessIdx;
+    s.language = i18n::kDefaultLang;
     return s;
 }
 
@@ -88,6 +90,7 @@ Settings validate(const Settings& in) {
     if (!inRange(s.brightnessIdx, 0, config::kBrightnessOptionCount - 1)) {
         s.brightnessIdx = d.brightnessIdx;
     }
+    if (!inRange(static_cast<int>(s.language), 0, i18n::kLangCount - 1)) s.language = d.language;
     return s;
 }
 
@@ -116,6 +119,7 @@ Settings load(IKeyValueStore& store) {
 
     int mode = static_cast<int>(s.mode);
     int diffuser = static_cast<int>(s.diffuser);
+    int language = static_cast<int>(s.language);
     readInt(store, kKeyMode, mode);
     readInt(store, kKeyIso, s.isoIdx);
     readInt(store, kKeyAperture, s.apertureIdx);
@@ -126,6 +130,7 @@ Settings load(IKeyValueStore& store) {
     readInt(store, kKeyCalDome, s.calTenths[1]);
     readInt(store, kKeyTimeout, s.timeoutIdx);
     readInt(store, kKeyBrightness, s.brightnessIdx);
+    readInt(store, kKeyLanguage, language);
 
     // Enums are range-checked as plain ints before the cast.
     const Settings d = defaults();
@@ -133,6 +138,8 @@ Settings load(IKeyValueStore& store) {
     s.diffuser = inRange(diffuser, 0, kDiffuserCount - 1)
                      ? static_cast<exposure::Diffuser>(diffuser)
                      : d.diffuser;
+    s.language = inRange(language, 0, i18n::kLangCount - 1) ? static_cast<i18n::Lang>(language)
+                                                            : d.language;
     return validate(s);
 }
 
@@ -150,6 +157,7 @@ bool save(IKeyValueStore& store, const Settings& in) {
     ok &= writeIfChanged(store, kKeyCalDome, s.calTenths[1]);
     ok &= writeIfChanged(store, kKeyTimeout, s.timeoutIdx);
     ok &= writeIfChanged(store, kKeyBrightness, s.brightnessIdx);
+    ok &= writeIfChanged(store, kKeyLanguage, static_cast<int>(s.language));
     return ok;
 }
 

@@ -31,6 +31,7 @@ MENU = {
     "calibration": 5,
     "timeout": 6,
     "brightness": 7,
+    "language": 8,
 }
 
 

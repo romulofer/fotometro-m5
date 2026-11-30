@@ -4,6 +4,7 @@
 #include <unity.h>
 
 #include <cmath>
+#include <cstring>
 
 #include "app.h"
 #include "config.h"
@@ -269,8 +270,8 @@ static void test_edit_fixed_values_follow_mode() {
     // The three parameters are always listed, whatever the mode.
     for (Mode m : {Mode::Shutter, Mode::Aperture, Mode::Iso}) {
         TEST_ASSERT_EQUAL_STRING("ISO", menuLabel(MenuItem::Iso, withMode(m)));
-        TEST_ASSERT_EQUAL_STRING("ABERTURA", menuLabel(MenuItem::Aperture, withMode(m)));
-        TEST_ASSERT_EQUAL_STRING("VELOCIDADE", menuLabel(MenuItem::Shutter, withMode(m)));
+        TEST_ASSERT_EQUAL_STRING("APERTURE", menuLabel(MenuItem::Aperture, withMode(m)));
+        TEST_ASSERT_EQUAL_STRING("SHUTTER", menuLabel(MenuItem::Shutter, withMode(m)));
     }
 
     openMenuAt(a, MenuItem::Iso);
@@ -556,9 +557,18 @@ static void test_long_a_elsewhere_in_menu_does_not_power_off() {
     TEST_ASSERT_FALSE(hold(a, Button::A).powerOff);  // brightness shortcut there
 }
 
+static settings::Settings inPortuguese() {
+    settings::Settings s = settings::defaults();
+    s.language = i18n::Lang::Pt;
+    return s;
+}
+
 static void test_power_off_item_text() {
     char buf[kTextBufSize];
-    const settings::Settings s = settings::defaults();
+    settings::Settings s = settings::defaults();
+    TEST_ASSERT_EQUAL_STRING("POWER OFF", menuLabel(MenuItem::PowerOff, s));
+    TEST_ASSERT_EQUAL_STRING("hold A", menuValue(MenuItem::PowerOff, s, buf, sizeof buf));
+    s = inPortuguese();
     TEST_ASSERT_EQUAL_STRING("DESLIGAR", menuLabel(MenuItem::PowerOff, s));
     TEST_ASSERT_EQUAL_STRING("A longo", menuValue(MenuItem::PowerOff, s, buf, sizeof buf));
 }
@@ -566,6 +576,11 @@ static void test_power_off_item_text() {
 static void test_calibration_label_names_diffuser() {
     settings::Settings s = settings::defaults();
     s.diffuser = Diffuser::Flat;
+    TEST_ASSERT_EQUAL_STRING("CALIB FLAT", menuLabel(MenuItem::Calibration, s));
+    s.diffuser = Diffuser::Dome;
+    TEST_ASSERT_EQUAL_STRING("CALIB DOME", menuLabel(MenuItem::Calibration, s));
+    TEST_ASSERT_EQUAL_STRING("EXIT", menuLabel(MenuItem::Exit, s));
+    s = inPortuguese();
     TEST_ASSERT_EQUAL_STRING("CALIB PLANO", menuLabel(MenuItem::Calibration, s));
     s.diffuser = Diffuser::Dome;
     TEST_ASSERT_EQUAL_STRING("CALIB DOMO", menuLabel(MenuItem::Calibration, s));
@@ -573,9 +588,62 @@ static void test_calibration_label_names_diffuser() {
 }
 
 static void test_param_short_names() {
-    TEST_ASSERT_EQUAL_STRING("ISO", paramShortName(Mode::Iso));
-    TEST_ASSERT_EQUAL_STRING("ABERT", paramShortName(Mode::Aperture));
-    TEST_ASSERT_EQUAL_STRING("VELOC", paramShortName(Mode::Shutter));
+    TEST_ASSERT_EQUAL_STRING("ISO", paramShortName(Mode::Iso, i18n::Lang::En));
+    TEST_ASSERT_EQUAL_STRING("APERT", paramShortName(Mode::Aperture, i18n::Lang::En));
+    TEST_ASSERT_EQUAL_STRING("SPEED", paramShortName(Mode::Shutter, i18n::Lang::En));
+    TEST_ASSERT_EQUAL_STRING("ABERT", paramShortName(Mode::Aperture, i18n::Lang::Pt));
+    TEST_ASSERT_EQUAL_STRING("VELOC", paramShortName(Mode::Shutter, i18n::Lang::Pt));
+}
+
+static void test_portuguese_labels() {
+    const settings::Settings s = inPortuguese();
+    TEST_ASSERT_EQUAL_STRING("ABERTURA", menuLabel(MenuItem::Aperture, s));
+    TEST_ASSERT_EQUAL_STRING("VELOCIDADE", menuLabel(MenuItem::Shutter, s));
+    TEST_ASSERT_EQUAL_STRING("COMPENSACAO", menuLabel(MenuItem::Compensation, s));
+    TEST_ASSERT_EQUAL_STRING("BRILHO", menuLabel(MenuItem::Brightness, s));
+    TEST_ASSERT_EQUAL_STRING("IDIOMA", menuLabel(MenuItem::Language, s));
+    TEST_ASSERT_EQUAL_STRING("APOIE", menuLabel(MenuItem::Support, s));
+    TEST_ASSERT_EQUAL_STRING("SOBRE", menuLabel(MenuItem::About, s));
+}
+
+// Every label and value fits the menu row in both languages (ASCII only:
+// the fonts have no accented glyphs).
+static void test_menu_text_fits_and_is_ascii() {
+    for (const i18n::Lang lang : {i18n::Lang::En, i18n::Lang::Pt}) {
+        settings::Settings s = settings::defaults();
+        s.language = lang;
+        for (int i = 0; i < kMenuItemCount; ++i) {
+            const auto item = static_cast<MenuItem>(i);
+            char value[kTextBufSize];
+            const char* label = menuLabel(item, s);
+            menuValue(item, s, value, sizeof value);
+            TEST_ASSERT_TRUE(std::strlen(label) > 0);
+            TEST_ASSERT_TRUE(std::strlen(label) + std::strlen(value) <= kMenuRowChars);
+            for (const char* p : {label, static_cast<const char*>(value)}) {
+                for (; *p != '\0'; ++p) TEST_ASSERT_TRUE(*p >= 0x20 && *p < 0x7F);
+            }
+        }
+    }
+}
+
+static void test_language_item_toggles_and_saves() {
+    App a(settings::defaults());
+    char b[kTextBufSize];
+    TEST_ASSERT_EQUAL_STRING("LANGUAGE", menuLabel(MenuItem::Language, a.settings()));
+    TEST_ASSERT_EQUAL_STRING("ENGLISH", menuValue(MenuItem::Language, a.settings(), b, sizeof b));
+    openMenuAt(a, MenuItem::Language);
+    click(a, Button::A);  // edit
+    TEST_ASSERT_TRUE(a.editing());
+    click(a, Button::A);  // the menu switches language at once
+    TEST_ASSERT_EQUAL(static_cast<int>(i18n::Lang::Pt), static_cast<int>(a.settings().language));
+    TEST_ASSERT_EQUAL_STRING("IDIOMA", menuLabel(MenuItem::Language, a.settings()));
+    TEST_ASSERT_EQUAL_STRING("PORTUGUES",
+                             menuValue(MenuItem::Language, a.settings(), b, sizeof b));
+    TEST_ASSERT_TRUE(click(a, Button::B).saveSettings);  // still on LANGUAGE
+    TEST_ASSERT_EQUAL(static_cast<int>(MenuItem::Language), static_cast<int>(a.menuItem()));
+    click(a, Button::A);
+    click(a, Button::Pwr);  // the other direction toggles too
+    TEST_ASSERT_EQUAL(static_cast<int>(i18n::Lang::En), static_cast<int>(a.settings().language));
 }
 
 static void test_invalid_settings_are_validated() {
@@ -611,12 +679,16 @@ static void test_menu_values() {
     TEST_ASSERT_EQUAL_STRING("ISO 400", menuValue(MenuItem::Iso, s, b, sizeof b));
     TEST_ASSERT_EQUAL_STRING("f/8", menuValue(MenuItem::Aperture, s, b, sizeof b));
     TEST_ASSERT_EQUAL_STRING("CALC", menuValue(MenuItem::Shutter, s, b, sizeof b));
-    TEST_ASSERT_EQUAL_STRING("PLANO", menuValue(MenuItem::Diffuser, s, b, sizeof b));
+    TEST_ASSERT_EQUAL_STRING("FLAT", menuValue(MenuItem::Diffuser, s, b, sizeof b));
     TEST_ASSERT_EQUAL_STRING("10 s", menuValue(MenuItem::Timeout, s, b, sizeof b));
     TEST_ASSERT_EQUAL_STRING("50%", menuValue(MenuItem::Brightness, s, b, sizeof b));
     TEST_ASSERT_EQUAL_STRING("", menuValue(MenuItem::About, s, b, sizeof b));
     s.timeoutIdx = config::kTimeoutOptionCount - 1;
+    TEST_ASSERT_EQUAL_STRING("NEVER", menuValue(MenuItem::Timeout, s, b, sizeof b));
+    s.language = i18n::Lang::Pt;
     TEST_ASSERT_EQUAL_STRING("NUNCA", menuValue(MenuItem::Timeout, s, b, sizeof b));
+    TEST_ASSERT_EQUAL_STRING("PLANO", menuValue(MenuItem::Diffuser, s, b, sizeof b));
+    s.language = i18n::Lang::En;
     s.mode = Mode::Aperture;
     TEST_ASSERT_EQUAL_STRING("1/125", menuValue(MenuItem::Shutter, s, b, sizeof b));
     TEST_ASSERT_EQUAL_STRING("CALC", menuValue(MenuItem::Aperture, s, b, sizeof b));
@@ -673,6 +745,9 @@ int main() {
     RUN_TEST(test_power_off_item_text);
     RUN_TEST(test_calibration_label_names_diffuser);
     RUN_TEST(test_param_short_names);
+    RUN_TEST(test_portuguese_labels);
+    RUN_TEST(test_menu_text_fits_and_is_ascii);
+    RUN_TEST(test_language_item_toggles_and_saves);
     RUN_TEST(test_invalid_settings_are_validated);
     RUN_TEST(test_compensation_text);
     RUN_TEST(test_calibration_text);

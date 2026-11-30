@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "exposure.h"
+#include "i18n.h"
 
 namespace settings {
 
@@ -23,6 +24,7 @@ struct Settings {
     int calTenths[2];            // calibration offset in 0.1 EV, indexed by Diffuser
     int timeoutIdx;              // index into config::kTimeoutOptionsS
     int brightnessIdx;           // index into config::kBrightnessOptionsPct
+    i18n::Lang language;         // screen language
 };
 
 bool operator==(const Settings& a, const Settings& b);

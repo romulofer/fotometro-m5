@@ -31,13 +31,14 @@ enum class MenuItem : uint8_t {
     Calibration,  // offset of the active diffuser
     Timeout,
     Brightness,
+    Language,  // ENGLISH / PORTUGUES; the menu switches at once
     Support,
     About,
     Debug,
     PowerOff,  // long A switches the device off (AXP192)
     Exit,      // back to the measurement screen
 };
-constexpr int kMenuItemCount = 13;
+constexpr int kMenuItemCount = 14;
 
 enum class MeasureState : uint8_t {
     None,       // no reading yet

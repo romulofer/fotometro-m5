@@ -22,6 +22,7 @@ lib/settings/    Settings defaults/validation (pure) + NVS store
 lib/power/       inactivity timer, battery smoothing (pure) + sleep/brightness
 lib/app/         UI state machine                     — pure C++
 lib/ui/          screen drawing (M5Unified)
+lib/i18n/        screen language (English default, Portuguese); every text written in both with i18n::tr(), ASCII only
 lib/donate/      Pix BR Code payload + CRC16          — pure C++
 test/            Unity tests (native) and test_device_* (on target)
 e2e/             pytest + pyserial against firmware built with test hooks

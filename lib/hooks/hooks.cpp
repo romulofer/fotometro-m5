@@ -163,12 +163,12 @@ size_t formatStateJson(const app::App& a, int batteryPct, char* buf, size_t size
         "{\"mode\":\"%s\",\"iso\":%s,\"n\":%s,\"t\":%s,\"ev\":%s,\"flag\":\"%s\","
         "\"diffuser\":\"%s\",\"battery\":%s,\"brightness\":%d,\"timeout\":%d,"
         "\"comp\":%d,\"screen\":\"%s\",\"menu\":%d,\"editing\":%s,\"measure\":\"%s\","
-        "\"focus\":%s}",
+        "\"focus\":%s,\"lang\":\"%s\"}",
         modeName(s.mode), iso, n, t, evText, flagName(sol ? sol->flag : exposure::Flag::None),
         s.diffuser == exposure::Diffuser::Dome ? "dome" : "flat", battery,
         settings::brightnessPercent(s), settings::timeoutSeconds(s), s.compThirds,
         screenName(a.screen()), static_cast<int>(a.menuItem()), a.editing() ? "true" : "false",
-        measureName(a.measureState()), focus);
+        measureName(a.measureState()), focus, s.language == i18n::Lang::Pt ? "pt" : "en");
     if (written < 0) return 0;
     return static_cast<size_t>(written) < size ? static_cast<size_t>(written) : size - 1;
 }

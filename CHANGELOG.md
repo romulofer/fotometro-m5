@@ -23,6 +23,7 @@ First public release.
   voltage and measured sleep consumption.
 - Green-on-black terminal theme, automatic screen rotation, default brightness
   50 %.
+- Screen text in English (default) or Portuguese, chosen in the menu.
 - "Apoie" screen with Pix (BR Code) and Buy Me a Coffee QR codes.
 - Unit tests (host), on-device tests and serial E2E tests; merged release
   image built by `scripts/release.sh`.
