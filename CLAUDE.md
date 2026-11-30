@@ -108,6 +108,7 @@ lib/i18n/               # idioma da tela (EN/PT), i18n::tr()
 lib/power/              # deep sleep, brilho, bateria
 lib/settings/           # NVS (Preferences)
 test/test_exposure/     # testes Unity rodando no env native
+hardware/placa-sensor/  # PCB (KiCad 10) da placa do sensor; Gerbers e docs em fab/ e README.md
 ```
 
 - `lib/exposure` não pode incluir `Arduino.h` nem M5Unified, para compilar no env `native`.

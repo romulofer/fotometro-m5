@@ -480,6 +480,8 @@ def manual():
     st.append(P("O módulo já tem resistores de pull-up de 4,7 kΩ no SDA e no SCL. Um 4,7 kΩ extra entre "
                 "G0 e 3V3 é opcional. O sensor também pode ir na porta Grove (SDA G32, SCL G33, VCC nos "
                 "5 V)."))
+    st.append(P("Há também uma PCB pronta para encomendar, com Gerbers, pinagem e passo a passo de "
+                "montagem, em <b>hardware/placa-sensor</b> no repositório."))
     st.append(note("<b>Detecção automática:</b> ao ligar, o firmware procura o sensor no conector do HAT "
                    "(SDA G26, SCL G0), no <b>Hat DLight</b> oficial da M5Stack (que encaixa direto no HAT, "
                    "mas usa SDA no G0 e SCL no G26) e na porta Grove. Não é preciso mudar nada no "

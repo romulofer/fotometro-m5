@@ -40,6 +40,7 @@ O **Fotômetro M5** é um fotômetro de **luz incidente** para fotografia analó
 | M5StickC Plus | 1 |
 | Módulo GY-302 (BH1750) | 1 |
 | Placa perfurada e fios (ou o **Hat DLight** oficial da M5Stack no lugar do GY-302) | — |
+| Ou a **PCB própria** (Gerbers prontos para encomendar, pinagem e montagem): [`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | Resistor de 4,7 kΩ (opcional) | 1 |
 | Cabo USB-C | 1 |
 
@@ -137,6 +138,7 @@ https://github.com/romulofer/fotometro-m5
 | M5StickC Plus | 1 |
 | Módulo GY-302 (BH1750) | 1 |
 | Placa perforada y cables (o el **Hat DLight** oficial de M5Stack en lugar del GY-302) | — |
+| O la **PCB propia** (Gerbers listos para pedir, pines y montaje): [`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | Resistencia de 4,7 kΩ (opcional) | 1 |
 | Cable USB-C | 1 |
 
@@ -234,6 +236,7 @@ https://github.com/romulofer/fotometro-m5
 | M5StickC Plus | 1 |
 | GY-302 模块（BH1750） | 1 |
 | 洞洞板和导线（或用 M5Stack 官方 **Hat DLight** 代替 GY-302） | — |
+| 或使用**自制 PCB**（可直接下单的 Gerber、引脚和组装说明）：[`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | 4.7 kΩ 电阻（可选） | 1 |
 | USB-C 线 | 1 |
 
@@ -331,6 +334,7 @@ https://github.com/romulofer/fotometro-m5
 | M5StickC Plus | 1 |
 | Модуль GY-302 (BH1750) | 1 |
 | Макетная плата и провода (или официальный **Hat DLight** от M5Stack вместо GY-302) | — |
+| Или **своя печатная плата** (готовые Gerber-файлы для заказа, распиновка и сборка): [`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | Резистор 4,7 кОм (по желанию) | 1 |
 | Кабель USB-C | 1 |
 
@@ -428,6 +432,7 @@ https://github.com/romulofer/fotometro-m5
 | M5StickC Plus | 1 |
 | GY-302 मॉड्यूल (BH1750) | 1 |
 | परफ़ बोर्ड और तार (या GY-302 की जगह M5Stack का आधिकारिक **Hat DLight**) | — |
+| या **अपना PCB** (ऑर्डर के लिए तैयार Gerber, पिन और असेंबली): [`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | 4.7 kΩ रेज़िस्टर (वैकल्पिक) | 1 |
 | USB-C केबल | 1 |
 
@@ -527,6 +532,7 @@ https://github.com/romulofer/fotometro-m5
 | M5StickC Plus | 1 |
 | GY-302 ماڈیول (BH1750) | 1 |
 | پرف بورڈ اور تاریں (یا GY-302 کی جگہ M5Stack کا سرکاری **Hat DLight**) | — |
+| یا **اپنا PCB** (آرڈر کے لیے تیار Gerber، پن اور اسمبلی): [`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | 4.7 kΩ ریزسٹر (اختیاری) | 1 |
 | USB-C کیبل | 1 |
 
@@ -634,6 +640,7 @@ https://github.com/romulofer/fotometro-m5
 | M5StickC Plus | 1 |
 | GY-302 module (BH1750) | 1 |
 | Perfboard and wires (or the official M5Stack **Hat DLight** instead of the GY-302) | — |
+| Or the **custom PCB** (Gerbers ready to order, pinout and assembly): [`hardware/placa-sensor`](hardware/placa-sensor/README.md) | — |
 | 4.7 kΩ resistor (optional) | 1 |
 | USB-C cable | 1 |
 

@@ -25,6 +25,7 @@ lib/ui/          screen drawing (M5Unified)
 lib/i18n/        screen language (English default, Portuguese); every text written in both with i18n::tr(), ASCII only
 lib/donate/      Pix BR Code payload + CRC16          — pure C++
 test/            Unity tests (native) and test_device_* (on target)
+hardware/placa-sensor/  KiCad 10 project of the sensor carrier PCB; fabrication files in fab/ (CC BY 4.0)
 e2e/             pytest + pyserial against firmware built with test hooks
 ```
 

@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Sensor carrier PCB v1.0 (KiCad 10): GY-302 on the HAT header, Gerbers,
+  drill files, schematic, STEP model and assembly guide in
+  `hardware/placa-sensor/`.
+
 ## v0.8.9 — 2026-11-30
 
 First public release.
